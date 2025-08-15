@@ -1,0 +1,113 @@
+/* Base resets and tokens */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f7f9;           /* page background */
+  --text: #0f172a;         /* main text color (slate-900) */
+  --muted: #475569;        /* muted text (slate-600) */
+  --card-bg: #ffffff;      /* card background */
+  --card-border: #e2e8f0;  /* light border (slate-200) */
+  --accent: #2563eb;       /* button & focus color (blue-600) */
+  --accent-hover: #1d4ed8; /* button hover (blue-700) */
+  --radius: 16px;          /* rounded corners */
+  --shadow: 0 12px 24px rgba(15, 23, 42, 0.08); /* soft shadow */
+  --space: 16px;           /* base spacing unit */
+  --space-lg: 24px;
+  --maxw: 720px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+/* Center the card nicely */
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+}
+
+/* Card styles */
+.card {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: var(--maxw);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden; /* keeps rounded corners on children */
+}
+
+/* Sections inside the card */
+.card__header,
+.card__body,
+.card__footer {
+  padding: calc(var(--space-lg) + 4px) var(--space-lg);
+}
+
+.card__header {
+  border-bottom: 1px solid var(--card-border);
+}
+
+.card__footer {
+  border-top: 1px solid var(--card-border);
+}
+
+/* Title and text */
+.card__title {
+  margin: 0 0 4px 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.2px;
+}
+
+.card__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Button */
+.card__button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 9999px; /* pill shape */
+  font-weight: 600;
+  transition: transform 120ms ease, background-color 120ms ease;
+  will-change: transform;
+}
+
+.card__button:hover,
+.card__button:focus {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.card__button:active {
+  transform: translateY(0);
+}
+
+/* Responsive niceties */
+@media (max-width: 420px) {
+  .card__title {
+    font-size: 1.25rem;
+  }
+  .card__text {
+    font-size: 0.95rem;
+  }
+}
